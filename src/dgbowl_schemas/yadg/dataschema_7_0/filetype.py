@@ -16,12 +16,11 @@ logger = logging.getLogger(__name__)
 class FileType(BaseModel, ABC, extra="forbid"):
     """Template abstract base class for parser classes."""
 
-    filetype: str | None = None
     timezone: str | None = None
     locale: str | None = None
     encoding: str | None = None
     parameters: Any | None = None
-    suffix: list[str] | None = None
+    suffix: list[str] = []
 
     @field_validator("timezone")
     @classmethod
