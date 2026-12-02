@@ -298,7 +298,7 @@ class ExtractorFactory(BaseModel):
         ftype = ExtractorFactory(extractor={"filetype": k}).extractor
     """
 
-    extractor: FileTypes = Field(..., discriminator="filetype")
+    extractor: FileTypes
 
     @field_validator("extractor")
     @classmethod
