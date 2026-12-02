@@ -270,6 +270,7 @@ FileTypeNames = Literal[
     "fhimcpt.vna",
     "fusion.csv",
     "fusion.json",
+    "fusion.zip",
     "panalytical.csv",
     "panalytical.xrdml",
     "panalytical.xy",

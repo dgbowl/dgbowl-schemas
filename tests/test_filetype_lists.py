@@ -14,8 +14,8 @@ CLASSES_REAL = {
 }
 
 NAMES_REAL = {
-    get_args(c.model_fields["filetype"].annotation)[0]
-    for c in CLASSES_REAL
+    name for c in CLASSES_REAL
+    for name in get_args(c.model_fields["filetype"].annotation)
 }
 
 
