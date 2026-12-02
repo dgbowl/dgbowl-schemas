@@ -21,7 +21,7 @@ class FileType(BaseModel, ABC, extra="forbid"):
     locale: str | None = None
     encoding: str | None = None
     parameters: Any | None = None
-    suffix: tuple[str] | None = None
+    suffix: list[str] | None = None
 
     @field_validator("timezone")
     @classmethod
