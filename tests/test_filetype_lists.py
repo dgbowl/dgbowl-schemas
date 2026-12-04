@@ -7,6 +7,8 @@ from typing import get_args
 import pytest
 
 MODULE_STRS = [
+    "dgbowl_schemas.yadg.dataschema_5_1.filetype",
+    "dgbowl_schemas.yadg.dataschema_6_0.filetype",
     "dgbowl_schemas.yadg.dataschema_7_0.filetype",
 ]
 
