@@ -1,9 +1,7 @@
-import inspect
 import logging
-import sys
 from abc import ABC
 from collections.abc import Mapping
-from typing import Any, Literal, TypeVar
+from typing import Annotated, Any, Literal
 
 import tzlocal
 from babel import Locale
@@ -18,12 +16,11 @@ logger = logging.getLogger(__name__)
 class FileType(BaseModel, ABC, extra="forbid"):
     """Template abstract base class for parser classes."""
 
-    filetype: str | None = None
     timezone: str | None = None
     locale: str | None = None
     encoding: str | None = None
     parameters: Any | None = None
-    suffix: tuple[str] | None = None
+    suffix: list[str] = []
 
     @field_validator("timezone")
     @classmethod
@@ -45,21 +42,21 @@ class Example(FileType):
         pass
 
     parameters: Parameters = Field(default_factory=Parameters)
-    filetype: Literal["example"]
+    filetype: Literal["example"] = "example"
 
 
 class Agilent_ch(FileType):
-    filetype: Literal["agilent.ch"]
+    filetype: Literal["agilent.ch"] = "agilent.ch"
     suffix: list[str] = [".ch"]
 
 
 class Agilent_dx(FileType):
-    filetype: Literal["agilent.dx"]
+    filetype: Literal["agilent.dx"] = "agilent.dx"
     suffix: list[str] = [".dx"]
 
 
 class Agilent_csv(FileType):
-    filetype: Literal["agilent.csv"]
+    filetype: Literal["agilent.csv"] = "agilent.csv"
     suffix: list[str] = [".csv"]
 
 
@@ -79,32 +76,32 @@ class Basic_csv(FileType):
         each table row."""
 
     parameters: Parameters = Field(default_factory=Parameters)
-    filetype: Literal["basic.csv"]
+    filetype: Literal["basic.csv"] = "basic.csv"
     suffix: list[str] = [".csv"]
 
 
 class Drycal_csv(FileType):
-    filetype: Literal["drycal.csv"]
+    filetype: Literal["drycal.csv"] = "drycal.csv"
     suffix: list[str] = [".csv"]
 
 
 class Drycal_rtf(FileType):
-    filetype: Literal["drycal.rtf"]
+    filetype: Literal["drycal.rtf"] = "drycal.rtf"
     suffix: list[str] = [".rtf"]
 
 
 class Drycal_txt(FileType):
-    filetype: Literal["drycal.txt"]
+    filetype: Literal["drycal.txt"] = "drycal.txt"
     suffix: list[str] = [".txt"]
 
 
 class EClab_mpr(FileType):
-    filetype: Literal["eclab.mpr"]
+    filetype: Literal["eclab.mpr"] = "eclab.mpr"
     suffix: list[str] = [".mpr"]
 
 
 class EClab_mpt(FileType):
-    filetype: Literal["eclab.mpt"]
+    filetype: Literal["eclab.mpt"] = "eclab.mpt"
     encoding: str | None = "windows-1252"
     suffix: list[str] = [".mpt"]
 
@@ -115,22 +112,22 @@ class EClab_mpt(FileType):
 
 
 class EmpaLC_csv(FileType):
-    filetype: Literal["empalc.csv"]
+    filetype: Literal["empalc.csv"] = "empalc.csv"
     suffix: list[str] = [".csv"]
 
 
 class EmpaLC_xlsx(FileType):
-    filetype: Literal["empalc.xlsx"]
+    filetype: Literal["empalc.xlsx"] = "empalc.xlsx"
     suffix: list[str] = [".xlsx"]
 
 
 class EZChrom_dat(FileType):
-    filetype: Literal["ezchrom.dat"]
+    filetype: Literal["ezchrom.dat"] = "ezchrom.dat"
     suffix: list[str] = [".dat"]
 
 
 class EZChrom_asc(FileType):
-    filetype: Literal["ezchrom.asc"]
+    filetype: Literal["ezchrom.asc"] = "ezchrom.asc"
     encoding: str | None = "windows-1252"
     suffix: list[str] = [".dat.asc"]
 
@@ -147,17 +144,17 @@ class FHI_csv(FileType):
         )
 
     parameters: Parameters = Field(default_factory=Parameters)
-    filetype: Literal["fhimcpt.csv"]
+    filetype: Literal["fhimcpt.csv"] = "fhimcpt.csv"
     suffix: list[str] = [".csv"]
 
 
 class FHI_vna(FileType):
-    filetype: Literal["fhimcpt.vna"]
+    filetype: Literal["fhimcpt.vna"] = "fhimcpt.vna"
     suffix: list[str] = [".csv"]
 
 
 class Fusion_json(FileType):
-    filetype: Literal["fusion.json", "fusion.zip"]
+    filetype: Literal["fusion.json", "fusion.zip"] = "fusion.json"
     suffix: list[str] = [".fusion-data"]
 
     @field_validator("filetype")
@@ -173,60 +170,116 @@ class Fusion_json(FileType):
 
 
 class Fusion_csv(FileType):
-    filetype: Literal["fusion.csv"]
+    filetype: Literal["fusion.csv"] = "fusion.csv"
     suffix: list[str] = [".csv"]
 
 
 class Panalytical_xy(FileType):
-    filetype: Literal["panalytical.xy"]
+    filetype: Literal["panalytical.xy"] = "panalytical.xy"
     suffix: list[str] = [".xy"]
 
 
 class Panalytical_csv(FileType):
-    filetype: Literal["panalytical.csv"]
+    filetype: Literal["panalytical.csv"] = "panalytical.csv"
     suffix: list[str] = [".csv"]
 
 
 class PicoLog_tc08(FileType):
-    filetype: Literal["picolog.tc08"]
+    filetype: Literal["picolog.tc08"] = "picolog.tc08"
     suffix: list[str] = [".picolog"]
 
 
 class Panalytical_xrdml(FileType):
-    filetype: Literal["panalytical.xrdml"]
+    filetype: Literal["panalytical.xrdml"] = "panalytical.xrdml"
     suffix: list[str] = [".xrdml"]
 
 
 class Phi_spe(FileType):
-    filetype: Literal["phi.spe"]
+    filetype: Literal["phi.spe"] = "phi.spe"
     suffix: list[str] = [".spe"]
 
 
 class Quadstar_sac(FileType):
-    filetype: Literal["quadstar.sac"]
+    filetype: Literal["quadstar.sac"] = "quadstar.sac"
     suffix: list[str] = [".sac"]
 
 
 class Tomato_json(FileType):
-    filetype: Literal["tomato.json"]
+    filetype: Literal["tomato.json"] = "tomato.json"
     suffix: list[str] = [".json"]
 
 
 class Touchstone_snp(FileType):
-    filetype: Literal["touchstone.snp"]
+    filetype: Literal["touchstone.snp"] = "touchstone.snp"
     suffix: list[str] = [".s1p", ".s2p"]
 
 
 class Yadg_json(FileType):
-    filetype: Literal["yadg.json"]
+    filetype: Literal["yadg.json"] = "yadg.json"
     suffix: list[str] = [".json"]
 
 
-classlist = []
-for name, obj in inspect.getmembers(sys.modules[__name__]):
-    if inspect.isclass(obj) and issubclass(obj, FileType) and obj is not FileType:
-        classlist.append(obj)
-FileTypes = TypeVar("FileTypes", *classlist)  # ty: ignore[invalid-legacy-type-variable]
+FileTypes = Annotated[
+    Agilent_ch
+    | Agilent_csv
+    | Agilent_dx
+    | Basic_csv
+    | Drycal_csv
+    | Drycal_rtf
+    | Drycal_txt
+    | EClab_mpr
+    | EClab_mpt
+    | EZChrom_asc
+    | EZChrom_dat
+    | EmpaLC_csv
+    | EmpaLC_xlsx
+    | Example
+    | FHI_csv
+    | FHI_vna
+    | Fusion_csv
+    | Fusion_json
+    | Panalytical_csv
+    | Panalytical_xrdml
+    | Panalytical_xy
+    | Phi_spe
+    | PicoLog_tc08
+    | Quadstar_sac
+    | Tomato_json
+    | Touchstone_snp
+    | Yadg_json,
+    Field(discriminator="filetype"),
+]
+
+FileTypeNames = Literal[
+    "agilent.ch",
+    "agilent.csv",
+    "agilent.dx",
+    "basic.csv",
+    "drycal.csv",
+    "drycal.rtf",
+    "drycal.txt",
+    "eclab.mpr",
+    "eclab.mpt",
+    "empalc.csv",
+    "empalc.xlsx",
+    "example",
+    "ezchrom.asc",
+    "ezchrom.dat",
+    "fhimcpt.csv",
+    "fhimcpt.vna",
+    "fusion.csv",
+    "fusion.json",
+    "fusion.zip",
+    "panalytical.csv",
+    "panalytical.xrdml",
+    "panalytical.xy",
+    "phi.spe",
+    "picolog.tc08",
+    "quadstar.sac",
+    "tomato.json",
+    "touchstone.snp",
+    "yadg.json",
+]
 
 
 class ExtractorFactory(BaseModel):
@@ -245,7 +298,7 @@ class ExtractorFactory(BaseModel):
         ftype = ExtractorFactory(extractor={"filetype": k}).extractor
     """
 
-    extractor: FileTypes = Field(..., discriminator="filetype")
+    extractor: FileTypes
 
     @field_validator("extractor")
     @classmethod

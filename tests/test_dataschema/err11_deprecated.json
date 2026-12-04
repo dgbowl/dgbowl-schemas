@@ -15,5 +15,5 @@
             }
         ]
     },
-    "exception": "Input should be 'eclab.mpr'"
+    "exception": "Input tag 'biologic-mpr' found using 'filetype' does not match any of the expected tags"
 }
