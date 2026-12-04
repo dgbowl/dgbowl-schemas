@@ -14,6 +14,7 @@ MODULE_STRS = [
 
 MODULES = [importlib.import_module(m) for m in MODULE_STRS]
 
+
 def _get_classes(module: ModuleType) -> set[type]:
     base_class = module.FileType
     return {
@@ -22,6 +23,7 @@ def _get_classes(module: ModuleType) -> set[type]:
         if isinstance(c, type) and issubclass(c, base_class) and c is not base_class
     }
 
+
 def _get_names(classes_real: set[type]) -> set[str]:
     """Get filetype names from FileType subclasses."""
     return {
@@ -29,6 +31,7 @@ def _get_names(classes_real: set[type]) -> set[str]:
         for c in classes_real
         for name in get_args(c.model_fields["filetype"].annotation)
     }
+
 
 @pytest.mark.parametrize("module", MODULES)
 def test_filetypes(module: ModuleType) -> None:
@@ -42,7 +45,9 @@ def test_filetypes(module: ModuleType) -> None:
     missing = classes_real - classes_declared
 
     if missing or extra:
-        lines = [f"{module.__name__}.FileTypes does not match actual classes available."]
+        lines = [
+            f"{module.__name__}.FileTypes does not match actual classes available."
+        ]
         if missing:
             lines.append(f"- missing: {', '.join(sorted(c.__name__ for c in missing))}")
         if extra:
@@ -52,6 +57,7 @@ def test_filetypes(module: ModuleType) -> None:
             "    " + "\n    | ".join(sorted(s.__name__ for s in classes_real)) + ","
         )
         pytest.fail("\n".join(lines), pytrace=False)
+
 
 @pytest.mark.parametrize("module", MODULES)
 def test_filetypenames(module: ModuleType) -> None:
@@ -64,7 +70,9 @@ def test_filetypenames(module: ModuleType) -> None:
     missing = names_real - names_declared
 
     if missing or extra:
-        lines = [f"{module.__name__}.FileTypeNames does not match actual classes available."]
+        lines = [
+            f"{module.__name__}.FileTypeNames does not match actual classes available."
+        ]
         if missing:
             lines.append(f"- missing: {', '.join(missing)}")
         if extra:
