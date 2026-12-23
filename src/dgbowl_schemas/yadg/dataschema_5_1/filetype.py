@@ -1,9 +1,7 @@
-import inspect
 import logging
-import sys
 from abc import ABC
 from collections.abc import Mapping
-from typing import Any, Literal, TypeVar
+from typing import Annotated, Any, Literal
 
 import tzlocal
 from babel import Locale
@@ -262,11 +260,72 @@ class Touchstone_snp(FileType):
     filetype: Literal["touchstone.snp"]
 
 
-classlist = []
-for name, obj in inspect.getmembers(sys.modules[__name__]):
-    if inspect.isclass(obj) and issubclass(obj, FileType) and obj is not FileType:
-        classlist.append(obj)
-FileTypes = TypeVar("FileTypes", *classlist)  # ty: ignore[invalid-legacy-type-variable]
+FileTypes = Annotated[
+    Agilent_ch
+    | Agilent_csv
+    | Agilent_dx
+    | Basic_csv
+    | Drycal_csv
+    | Drycal_rtf
+    | Drycal_txt
+    | EClab_mpr
+    | EClab_mpt
+    | EZChrom_asc
+    | EZChrom_dat
+    | EmpaLC_csv
+    | EmpaLC_xlsx
+    | Example
+    | FHI_csv
+    | FHI_vna
+    | Fusion_csv
+    | Fusion_json
+    | Fusion_zip
+    | Panalytical_csv
+    | Panalytical_xrdml
+    | Panalytical_xy
+    | Phi_spe
+    | PicoLog_tc08
+    | Quadstar_sac
+    | Tomato_json
+    | Touchstone_snp,
+    Field(discriminator="filetype"),
+]
+
+FileTypeNames = Literal[
+    "agilent-ch",
+    "agilent-dx",
+    "agilent.ch",
+    "agilent.csv",
+    "agilent.dx",
+    "basic.csv",
+    "biologic-mpr",
+    "biologic-mpt",
+    "drycal.csv",
+    "drycal.rtf",
+    "drycal.txt",
+    "eclab.mpr",
+    "eclab.mpt",
+    "empalc.csv",
+    "empalc.xlsx",
+    "example",
+    "ezchrom.asc",
+    "ezchrom.dat",
+    "fhimcpt.csv",
+    "fhimcpt.vna",
+    "fusion.csv",
+    "fusion.json",
+    "fusion.zip",
+    "panalytical-xrdml",
+    "panalytical.csv",
+    "panalytical.xrdml",
+    "panalytical.xy",
+    "phi-spe",
+    "phi.spe",
+    "picolog.tc08",
+    "quadstar.sac",
+    "tomato.json",
+    "touchstone.snp",
+]
 
 
 class ExtractorFactory(BaseModel):
